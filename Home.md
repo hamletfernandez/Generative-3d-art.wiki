@@ -1,18 +1,18 @@
 # [Three.js](https://threejs.org/) Documentation 
 
-## Setup and directory structure 
+## Setting up directories 
 
 What I found has worked best so far is to have a dedicated directory for whichever project is using the Three.js library. So far, our modules are localized and our projects have not been deployed in any Gamerjibe environment, therefore isolating Three.js projects into their own directory makes things much easier. 
 
 An example:
 
-three
+three/
 
 |
 
 |
 
-->Project 1
+->Project 1/
 
   |
 
@@ -52,6 +52,16 @@ The process will also present the following commands. These can be followed as d
 "npm install" will install npm inside the project folder. This should only be done once per machine and per project. 
 
 "npm run dev" will run your Vite application! This establishes a local server, something like `http://localhost:3000/`. Typing this inside your preferred search engine will take you to your application. This command should be run whenever you would like to start up your application, that is, unlike "npm install" you may run this command multiple times over the course of the project's development. 
+
+## The Three.js environment
+After creating the Vite application you will notice that the html,css, and javascript files have some code already. For right now, we want to focus on the main.js file. We can also delete whatever was found there already. 
+
+### Installing three
+To install three.js you must use javascript's "import" keyword to import the library and its functions. Your first line inside the main.js file could look something like:
+
+`import * as THREE from 'https://cdn.skypack.dev/three@<VERSION>';` 
+
+You will want to substitute "<VERSION>" for the latest three.js version. The above example uses a what's called a "content delivery network" (cdn), and in this case skypack, to wrap three.js in an easy to import package. You can find more on skypack [here](https://www.skypack.dev/) and on using three.js with skypack [here](https://www.skypack.dev/view/three).
 
 ## GSAP
 
