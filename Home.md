@@ -82,6 +82,14 @@ Vite app
 
 https://vitejs.dev/guide/#scaffolding-your-first-vite-project
 
+First Person Shooter Example
+
+https://threejs.org/examples/games_fps.html
+
+Drawing Canvas Example
+
+https://threejs.org/examples/?q=canva#webgl_materials_texture_canvas
+
 
 
 
