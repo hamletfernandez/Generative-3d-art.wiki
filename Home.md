@@ -34,9 +34,13 @@ Following this command, it will prompt you for a `project name`, which can be th
 
 `Hamlets-Air:testProject hamletfernandez$ npm init vite@latest
 npx: installed 6 in 3.116s
+
 ✔ Project name: … testProject
+
 ✔ Package name: … testProject
+
 ✔ Select a framework: › vanilla
+
 ✔ Select a variant: › vanilla`
 
 This process created a new folder inside your working directory called whatever you named your Project, in this case it would be testProject. This folder will hold all your relevant Vite files that will affect your resulting application. This folder should include a node_modules subdirectory, an index.html, a style.css, and a main.js file among other things. 
