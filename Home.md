@@ -65,7 +65,7 @@ You will want to substitute `<VERSION>` for the latest three.js version. The abo
 
 ## Three Fundamentals: Scene, Camera, Renderer
 
-### A Scene
+### The Scene
 You can read more about the fundamentals of creating a scene [here](https://threejs.org/docs/index.html#manual/en/introduction/Creating-a-scene). Essentially, scenes are the 3d environments we working in and around. There is a tree-like concept called the sceneograph which essentially defines a scene to be the parent of all objects to be rendered. That is, scenes are objects themselves but all cubes, light sources, textures, anything you'd like to have appear can be traced back to the scene object. Thinking of it like a tree is helpful because eventially, with more complex projects, organizing different parts of the environment into multiple scenes could help organize objects. 
 
 A scene is created using the following line 
@@ -78,19 +78,35 @@ _Notice how unlike vanilla javascript's camelcase (Ex: thisIsCamelCase) Three.js
 You can read more about the fundamentals of using a camera in three.js [here](https://threejsfundamentals.org/threejs/lessons/threejs-cameras.html). Cameras give our environment perspective, and allow us to see all or parts of our scene. Cameras are objects with positions in 3d space and can view things in front of them in the shape of a frustum, which is depicted in the above link. Cameras are critical to viewing objects we create and manipulate in three.js, particularly because they affect how we view things. A `THREE.PerspectiveCamera()` object is much more different than a `THREE.OrthographicCamera()`. The former changes how big or small an object _ appears _ to be depending on distance, while the latter keeps things constant. Perspective cameras are great for modeling realistic 3d environments while Orthographic cameras are great for capturing 2d objects like character sprites or using an image as the background. 
 
 We'll be focusing more on using the PerspectiveCamera(). This method takes 4 parameters, 
-`const camera = new THREE.PerspectiveCamera(fov, aspectRatio, near, far);
+
+`const camera = new THREE.PerspectiveCamera(fov, aspectRatio, near, far);`
 
 While the documentation provides example parameters like 
 `fov = 45; aspectRatio = width / height; near = 1; far = 1000; `
 
 it can be helpful to understand:
 
-aspectRatio should always be relative to your screen
-near describes how close the camera should start capturing objects
-far describes how far away the camera should keep capturing objects
+**fov** describes the vertical height of the near plane which affects the angles of perspective. For example, having a large fov, small near distance and large far distance will allow the camera to capture everything in between the near and far planes but "stretched" or distorted along that distance.
+
+**aspectRatio** should always be relative to your screen
+
+**near** describes how close the camera should start capturing objects
+
+**far** describes how far away the camera should keep capturing objects
+
+Lastly, you can also set the camera's position. By default it starts at 0,0,0 which, for three.js is right in the center of the scene, center respective along the x, y and z axis. However, when you create objects they will also be created with a default location of x = 0, y = 0, z = 0 which the camera will not be able to view without manipulating the camera's or the objects' positions.
+
+The easiest way to just move the camera slightly off center is 
+
+`camera.position.set(0,0,1)`. 
+
+This sets the camera's position to be 1 along the positive z axis, which is closer to us. This saves us from slight panic when we don't see objects we create along the line. 
+
+### Renderer
 
 
 
+## Animations 
 
 
 
