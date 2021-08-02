@@ -2,27 +2,21 @@
 
 ## Setting up directories 
 
-What I found has worked best so far is to have a dedicated directory for whichever project is using the Three.js library. So far, our modules are localized and our projects have not been deployed in any Gamerjibe environment, therefore isolating Three.js projects into their own directory makes things much easier. 
+What I found has worked best so far is to have a dedicated directory for whichever project is using the Three.js library. So far, our modules are localized and our projects have not been deployed in any other environment, therefore isolating Three.js projects into their own directory makes things much easier. 
 
 An example:
 
 three/
 
-|
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;->Project 1/
 
-|
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -> index.html
 
-->Project 1/
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -> main.js
 
-  |
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; -> style.css
 
-  -> index.html
-
-  -> main.js
-
-  -> style.css
-
-  -> etc.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  -> etc.
 
 ## The Vite App
 For starting purposes, we use the Vite app to create our own local server to run our three.js applications. The Vite app, for starters, also provides our own index.html, main.js, and style.css files we can work with. To install Vite, you can type the following command in the command prompt. It is recommended to use this command inside your project folder(Ex: inside Project 1). 
@@ -57,19 +51,54 @@ The process will also present the following commands. These can be followed as d
 
 "npm run dev" will run your Vite application! This establishes a local server, something like `http://localhost:3000/`. Typing this inside your preferred search engine will take you to your application. This command should be run whenever you would like to start up your application, that is, unlike "npm install" you may run this command multiple times over the course of the project's development. 
 
-## The Three.js environment
-After creating the Vite application you will notice that the html,css, and javascript files have some code already. For right now, we want to focus on the main.js file. We can also delete whatever was found there already. 
+## The Vite environment
+After creating the Vite application you will notice that the you have your classic html, css, and javascript files alongside a package.json file, a package-lock.json file, a favicon.svg image, and a node modules folder. We do not really have to worry about these right now, and the most important one is the package.json file. This file keeps track of packages we manually install and so we'll use it later when we install packages like dat.gui for user interfaces. For now, we'll focus on the `main.js` file. Main.js might have some code already but we can delete whatever was found there already and start on a clean slate. 
 
-### Installing three
-To install three.js you must use javascript's "import" keyword to import the library and its functions. Your first line inside the main.js file could look something like:
+## The Three Environment
+
+###Installing Three
+Inside the main.js file, installing three.js requires you to use javascript's "import" keyword to import the library and its functions. Your first line inside the main.js file could look something like:
 
 `import * as THREE from 'https://cdn.skypack.dev/three@<VERSION>';` 
 
-You will want to substitute "<VERSION>" for the latest three.js version. The above example uses a what's called a "content delivery network" (cdn), and in this case skypack, to wrap three.js in an easy to import package. You can find more on skypack [here](https://www.skypack.dev/) and on using three.js with skypack [here](https://www.skypack.dev/view/three).
+You will want to substitute `<VERSION>` for the latest three.js version. The above example uses a what's called a "content delivery network" (cdn), and in this case skypack, to wrap three.js in an easy to import package. Using skypack you can find the latest three.js version to import. You can find more on skypack [here](https://www.skypack.dev/) and on using three.js with skypack [here](https://www.skypack.dev/view/three).
+
+## Three Fundamentals: Scene, Camera, Renderer
+
+### A Scene
+You can read more about the fundamentals of creating a scene [here](https://threejs.org/docs/index.html#manual/en/introduction/Creating-a-scene). Essentially, scenes are the 3d environments we working in and around. There is a tree-like concept called the sceneograph which essentially defines a scene to be the parent of all objects to be rendered. That is, scenes are objects themselves but all cubes, light sources, textures, anything you'd like to have appear can be traced back to the scene object. Thinking of it like a tree is helpful because eventially, with more complex projects, organizing different parts of the environment into multiple scenes could help organize objects. 
+
+A scene is created using the following line 
+
+`const scene = new THREE.Scene();`
+
+_Notice how unlike vanilla javascript's camelcase (Ex: thisIsCamelCase) Three.js methods capitalize the first letter too. _
+
+### The Camera
+You can read more about the fundamentals of using a camera in three.js [here](https://threejsfundamentals.org/threejs/lessons/threejs-cameras.html). Cameras give our environment perspective, and allow us to see all or parts of our scene. Cameras are objects with positions in 3d space and can view things in front of them in the shape of a frustum, which is depicted in the above link. Cameras are critical to viewing objects we create and manipulate in three.js, particularly because they affect how we view things. A `THREE.PerspectiveCamera()` object is much more different than a `THREE.OrthographicCamera()`. The former changes how big or small an object _ appears _ to be depending on distance, while the latter keeps things constant. Perspective cameras are great for modeling realistic 3d environments while Orthographic cameras are great for capturing 2d objects like character sprites or using an image as the background. 
+
+We'll be focusing more on using the PerspectiveCamera(). This method takes 4 parameters, 
+`const camera = new THREE.PerspectiveCamera(fov, aspectRatio, near, far);
+
+While the documentation provides example parameters like 
+`fov = 45; aspectRatio = width / height; near = 1; far = 1000; `
+
+it can be helpful to understand:
+
+aspectRatio should always be relative to your screen
+near describes how close the camera should start capturing objects
+far describes how far away the camera should keep capturing objects
+
+
+
+
+
 
 ## GSAP
 
 ## dat.gui
+
+##OrbitControls
 
 ## Resources
 
@@ -93,6 +122,10 @@ https://threejs.org/examples/games_fps.html
 Drawing Canvas Example
 
 https://threejs.org/examples/?q=canva#webgl_materials_texture_canvas
+
+Color Mapping using 3dLUTs
+
+https://threejsfundamentals.org/threejs/lessons/threejs-post-processing-3dlut.html
 
 
 
