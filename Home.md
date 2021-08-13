@@ -103,6 +103,44 @@ The easiest way to just move the camera slightly off center is
 This sets the camera's position to be 1 along the positive z axis, which is closer to us. This saves us from slight panic when we don't see objects we create along the line. 
 
 ### Renderer
+The renderer is perhaps one of the most important objects to any three.js environment given that the object allows us to see what we have created. Without the renderer, we would not be able to see what the camera is pointing to or what objects we have created in our scene. Aside from the scene and camera, the renderer is the third object required in order to set up an environment in three.js
+
+Creating a renderer can be done like:
+
+`const renderer = new THREE.WebGlRenderer();`
+
+The above creates a `canvas` element which can be added to our html document. a canvas and a scene are similar in that they both can hold whatever we create in our 3d environment, however, the canvas is part of the DOM like any text, buttons, links, etc on the website while a scene is part of the javascript code housed within the canvas. In other words, we can change the size of the canvas and it would take up more space on our website but if we change the sizes of al the objects in our scene the canvas would just cut off what's too big to be rendered. Retrieving the `canvas` element within our javascript can be done with
+
+`const canvas = renderer.domElement;`. 
+
+This allows us to append the canvas to our document by calling 
+
+`document.body.appendChild(canvas);`
+
+This should create a black box on our webpage hosted locally. This black box is the space in which our renderer can begin to render and that can be done by calling this line:
+
+`renderer.render(scene, camera)`.
+
+The renderer also has many helpful methods and properties that can be, and usually are, called prior to calling `.render()`. Below I'll briefly list out and explain the ones I use most often.
+
+`renderer.setSize(innerWidth, innerHeight);`
+
+This line of code sets the size for the renderer which can be different than the size of the canvas. However, as the canvas is an element of the webpage it can easily be edited using css, so simply matching the size of the renderer to the canvas will make developing the document simpler. 
+
+`renderer.autoClearColor = false;`
+The above line changes the renderer's autoClearColor property to false which stops the renderer from redrawing the background every frame. This makes it such that any moving object leaves behind a trail which is a fun and powerful effect for drawing with three.js!
+
+`renderer.setPixelRatio(devicePixelRatio);`
+The setPixelRatio method is an example of responsive design which smoothens edges corners and lines by computing the renderer's pixel ratio using the devices. In other words, the renderer responds to the device settings to make the scene appear cleaner. 
+
+When creating the renderer you can also:
+
+`const renderer = new THREE.WebGlRenderer({
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; preserveDrawingBuffer: true,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; alpha: true,
+})
+
+Setting the alpha property to true will make the renderer's background transparent.
 
 
 
@@ -114,7 +152,13 @@ This sets the camera's position to be 1 along the positive z axis, which is clos
 
 ## dat.gui
 
-##OrbitControls
+## OrbitControls
+
+## Render Targets
+
+## BackLog (To Do's)
+
+## What Didn't Work
 
 ## Resources
 
@@ -146,6 +190,10 @@ https://threejsfundamentals.org/threejs/lessons/threejs-post-processing-3dlut.ht
 PostProcessing (this helps understand EffectComposer and Passes)
 
 https://threejsfundamentals.org/threejs/lessons/threejs-post-processing.html
+
+List of three.js built in shaders
+
+https://github.com/mrdoob/three.js/tree/master/examples/js/shaders
 
 
 
