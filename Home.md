@@ -166,6 +166,8 @@ LUTshaders
 
 renderer autoclearcolor per scene 
 
+adding copyPass to effectcomposer so that filmPass is automatically enabled
+
 
 ## What Didn't Work
 
