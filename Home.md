@@ -147,18 +147,28 @@ Setting the alpha property to true will make the renderer's background transpare
 ## Animations 
 
 
-
-## GSAP
-
 ## dat.gui
+points to document: gui creation, how to include dat.gui as a dependency, adding to the gui, adding folders to the gui, adding to folders, allowing for color, and accessing parameters
 
 ## OrbitControls
+points to document: controls, range of potential like min and max distance, azimuth and polar angles, rotation enabled, panning enabled
 
 ## Render Targets
+explain render targets as textures
+add a section for texture wrapping 
 
 ## BackLog (To Do's)
+spotlight helpers
+
+camera helpers
+
+LUTshaders
+
+renderer autoclearcolor per scene 
+
 
 ## What Didn't Work
+
 
 ## Resources
 
