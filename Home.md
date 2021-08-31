@@ -151,6 +151,21 @@ Setting the alpha property to true will make the renderer's background transpare
 points to document: gui creation, how to include dat.gui as a dependency, adding to the gui, adding folders to the gui, adding to folders, allowing for color, and accessing parameters
 
 ## OrbitControls
+OrbitControls is a module of the three.js library which we can import to add camera movement, rotation, panning, and zooming within our scene. With just the default OrbitControls we can gain a lot of functionality but this document will also go through some other interesting methods that allow us to refine our OrbitControls.
+
+### The Setup 
+To import Orbit Controls, you can use the keyword import, just like when importing the THREE library, while linking the url to the module. 
+
+`import {OrbitControls} from 'https://threejsfundamentals.org/threejs/resources/threejs/r127/examples/jsm/controls/OrbitControls.js';
+`
+
+Once imported, you can begin to use the Orbit Controls. To do so, declare a variable, `controls` as a `new OrbitControls(camera, canvas)`; The camera will be your the camera you'd like to apply the effects to, and the canvas is your rendering canvas. Remember: your canvas can either be created in your html file, or once you have your renderer accessed by calling `const canvas = renderer.domElement`. Since OrbitControls takes a camera as input this means you can actually change which camera is being affected by the OrbitControls at a time, and this can lead to very interesting effects. I will provide an example later on in this section. 
+
+Part of the setup for OrbitControls includes the frequently used controls.update() method. This allows the camera to respond to input when rotating, zooming, panning, etc. In fact, without controls.update(), our OrbitControls would not move the camera at all. As such, it is important to include the line `controls.update()` in your animate functions. This enables the camera to smoothly respond to input from the user. 
+
+###Helpful Properties and Methods
+
+
 points to document: controls, range of potential like min and max distance, azimuth and polar angles, rotation enabled, panning enabled
 
 ## Render Targets
@@ -206,6 +221,10 @@ https://threejsfundamentals.org/threejs/lessons/threejs-post-processing.html
 List of three.js built in shaders
 
 https://github.com/mrdoob/three.js/tree/master/examples/js/shaders
+
+WebGLRenderer 
+
+https://threejs.org/docs/#api/en/renderers/WebGLRenderer
 
 
 
