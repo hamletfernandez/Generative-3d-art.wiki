@@ -158,31 +158,48 @@ Say we have our scene, camera, and renderer set up with a cube (a "box" in three
 
 
 `function init() {`
+
   `//Scene init`
+
   `scene = new THREE.Scene();`
   
   `//Camera init`
+
   `fov = 75;`
+
   `aspectRatio = innerWidth/innerHeight;`
+
   `near = 0.1; `
+
   `far = 1000;`
+
   `camera = new THREE.PerspectiveCamera(fov, aspectRatio, near, far);`
 
   `//Renderer init`
+
   `renderer = new THREE.WebGLRenderer();`
+
   `canvas = renderer.domElement;`
+
   `renderer.setSize(innerWidth, innerHeight);`
+
   `renderer.setPixelRatio(devicePixelRatio);`
+
   `document.body.appendChild(canvas);`
 
   `const geometry = new THREE.BoxGeometry( 1, 1, 1 );`
+
   `const material = new THREE.MeshBasicMaterial( {color: 0x00ff00} );`
+
   `box = new THREE.Mesh( geometry, material );`
+
   `scene.add( cube );`
 `}`
 
 `function render() {`
+
   `renderer.render(scene, camera);`
+
 `}`
 
 `
@@ -192,12 +209,17 @@ The above code will create a static box in or three.js scene. To animate it, we 
 `animate();`
 
 `function animate() {`
+
   `requestAnimationFrame(animate);`
+
   `render();`
 
   `box.rotation.x += 0.01;`
+
   `box.rotation.y += 0.01;`
+
   `box.rotation.z += 0.01;`
+
 `}`
 
 An important thing to note with animation is that the renderer must be called to render the scene at each frame, so it is usually good practice to place a `render()` function, like the one above, in the same scope you call `requestAnimationFrame()`. 
