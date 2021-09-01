@@ -142,9 +142,10 @@ When creating the renderer you can also:
 
 Setting the alpha property to true will make the renderer's background transparent.
 
-
-
 ## Animations 
+
+
+
 
 
 ## dat.gui
@@ -163,10 +164,24 @@ Once imported, you can begin to use the Orbit Controls. To do so, declare a vari
 
 Part of the setup for OrbitControls includes the frequently used controls.update() method. This allows the camera to respond to input when rotating, zooming, panning, etc. In fact, without controls.update(), our OrbitControls would not move the camera at all. As such, it is important to include the line `controls.update()` in your animate functions. This enables the camera to smoothly respond to input from the user. 
 
-###Helpful Properties and Methods
+###Helpful Properties and Methods. 
+More documentation on this can be found [here](https://threejs.org/docs/index.html?q=orbitcontrols#examples/en/controls/OrbitControls).
+
+`controls.enabled` This property enables or disables the controls. It takes a boolean `true` or `false` value. 
+
+`controls.target.set(x, y, z)` The property "target" allows you to focus the camera at a certain point such that zooming, panning, and rotating are relative to this target. The default is 0. 
+
+`controls.enableRotate` This boolean property enables or disables user input affecting the camera's rotation. By default, this property is set to true, but setting it to false can be useful. For example, not allowing a user to rotate around a 2d texture could help boost immersion as the user would only be able to view the 2d texture from the front like they would art pieces at a gallery in reality. 
+
+`controls.minDistance` and `controls.maxDistance`. These two properties affect how far the camera can zoom. Setting a min distance greater than 0 can stop users from zooming past objects at a position of (x = 0, y = 0, z = 0) and setting a max distance can prevent users from losing the object altogether.  
+
+`controls.autoRotate` This boolean property enables or disables autoRotate for the camera. If set to true, the camera will automatically rotate around the target position with a speed of `controls.autoRotateSpeed`. 
+
+`controls.autoRotateSpeed` This changes the camera's autoRotateSpeed. The default is 2.0 can be increased or decreased to make the camera auto-rotate faster or slower respectively. 
 
 
-points to document: controls, range of potential like min and max distance, azimuth and polar angles, rotation enabled, panning enabled
+`controls.update()` This method is required when making changes to the OrbitControls. Usually, this method is called once in an animate function such that user input like touchpad, arrow keys, or mouse moving and dragging affects the camera. However, this method should also be called after changing the camera's target or position during initialization. This is important because the camera and the rbit Controls each have their set defaults and changing the starting values will require a `controls.update()` in order to start with desired values before calling the animate function.  
+
 
 ## Render Targets
 explain render targets as textures
@@ -182,7 +197,6 @@ LUTshaders
 renderer autoclearcolor per scene 
 
 adding copyPass to effectcomposer so that filmPass is automatically enabled
-
 
 ## What Didn't Work
 
