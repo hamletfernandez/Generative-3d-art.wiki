@@ -150,6 +150,7 @@ Say we have our scene, camera, and renderer set up with a cube (a "box" in three
 
 `
 `let scene, camera, renderer, canvas;`
+
 `let box;`
 
 `//call init`
@@ -159,46 +160,46 @@ Say we have our scene, camera, and renderer set up with a cube (a "box" in three
 
 `function init() {`
 
-  `//Scene init`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`//Scene init`
 
-  `scene = new THREE.Scene();`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`scene = new THREE.Scene();`
   
-  `//Camera init`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`//Camera init`
 
-  `fov = 75;`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`fov = 75;`
 
-  `aspectRatio = innerWidth/innerHeight;`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`aspectRatio = innerWidth/innerHeight;`
 
-  `near = 0.1; `
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`near = 0.1; `
 
-  `far = 1000;`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`far = 1000;`
 
-  `camera = new THREE.PerspectiveCamera(fov, aspectRatio, near, far);`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`camera = new THREE.PerspectiveCamera(fov, aspectRatio, near, far);`
 
-  `//Renderer init`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`//Renderer init`
 
-  `renderer = new THREE.WebGLRenderer();`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`renderer = new THREE.WebGLRenderer();`
 
-  `canvas = renderer.domElement;`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`canvas = renderer.domElement;`
 
-  `renderer.setSize(innerWidth, innerHeight);`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`renderer.setSize(innerWidth, innerHeight);`
 
-  `renderer.setPixelRatio(devicePixelRatio);`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`renderer.setPixelRatio(devicePixelRatio);`
 
-  `document.body.appendChild(canvas);`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`document.body.appendChild(canvas);`
 
-  `const geometry = new THREE.BoxGeometry( 1, 1, 1 );`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`const geometry = new THREE.BoxGeometry( 1, 1, 1 );`
 
-  `const material = new THREE.MeshBasicMaterial( {color: 0x00ff00} );`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`const material = new THREE.MeshBasicMaterial( {color: 0x00ff00} );`
 
-  `box = new THREE.Mesh( geometry, material );`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`box = new THREE.Mesh( geometry, material );`
 
-  `scene.add( cube );`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`scene.add( cube );`
 `}`
 
 `function render() {`
 
-  `renderer.render(scene, camera);`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`renderer.render(scene, camera);`
 
 `}`
 
@@ -210,15 +211,15 @@ The above code will create a static box in or three.js scene. To animate it, we 
 
 `function animate() {`
 
-  `requestAnimationFrame(animate);`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`requestAnimationFrame(animate);`
 
-  `render();`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`render();`
 
-  `box.rotation.x += 0.01;`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`box.rotation.x += 0.01;`
 
-  `box.rotation.y += 0.01;`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`box.rotation.y += 0.01;`
 
-  `box.rotation.z += 0.01;`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`box.rotation.z += 0.01;`
 
 `}`
 
