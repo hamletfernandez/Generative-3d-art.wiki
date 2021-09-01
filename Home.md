@@ -264,21 +264,23 @@ More documentation on this can be found [here](https://threejs.org/docs/index.ht
 
 
 ## Render Targets
-explain render targets as textures
-add a section for texture wrapping 
+Render Targets are textures to where the renderer can render instead of the entire canvas. These textures can host anything that can be rendered such as scenes, cameras, objects, animations, but these textures can be mapped to objects. Some examples of render targets can be found [here](https://threejsfundamentals.org/threejs/lessons/threejs-rendertargets.html);
+
+### Texture Wrapping
+
+## SkyBox
+
 
 ## BackLog (To Do's)
-spotlight helpers
+* Adding [Spotlight Helpers](https://threejs.org/docs/index.html?q=spotlight#api/en/helpers/SpotLightHelper) so that users can change spotlight parameters and see what they are changing. Spotlight helpers would be toggleable. 
 
-camera helpers
+* Adding [Camera Helpers](https://threejs.org/docs/index.html?q=camera#api/en/helpers/CameraHelper) so that users can change the parameters of the camera and see what they are changing. The camera helper would be toggleable. 
 
-LUTshaders
+* LUTshaders
 
-renderer autoclearcolor per scene 
+* Fix bug where 2d images do not render to proper size 
 
-adding copyPass to effectcomposer so that filmPass is automatically enabled
-
-## What Didn't Work
+* Fix bug/quality of life issue where the last pass in the effect composer must be enabled so that the other passes render to screen. This is a matter of the last pass always requiring the property `renderToScreen = true`.   
 
 
 ## Resources
