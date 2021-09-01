@@ -154,6 +154,7 @@ Say we have our scene, camera, and renderer set up with a cube (a "box" in three
 `let box;`
 
 `//call init`
+
 `init();`
 
 
@@ -196,6 +197,7 @@ Say we have our scene, camera, and renderer set up with a cube (a "box" in three
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`scene.add( cube );`
 `}`
+
 
 `function render() {`
 
