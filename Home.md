@@ -68,9 +68,21 @@ You will want to substitute `<VERSION>` for the latest three.js version. The abo
 ### The Scene
 You can read more about the fundamentals of creating a scene [here](https://threejs.org/docs/index.html#manual/en/introduction/Creating-a-scene). Essentially, scenes are the 3d environments we working in and around. There is a tree-like concept called the sceneograph which essentially defines a scene to be the parent of all objects to be rendered. That is, scenes are objects themselves but all cubes, light sources, textures, anything you'd like to have appear can be traced back to the scene object. Thinking of it like a tree is helpful because eventially, with more complex projects, organizing different parts of the environment into multiple scenes could help organize objects. 
 
-A scene is created using the following line 
+Scenes are usually one of the most important variables you could declare in a three.js environment and oftentimes change many times throughout your code. Additionally, in this case, we have multiple scenes, so I declared one variable called `mainScene` that would hold the entirety of the project. I have it set as a global variable because I find myself accessing the mainScene often to add or remove objects. 
 
-`const scene = new THREE.Scene();`
+`let mainScene`
+
+`init();`
+
+***
+
+`function init() {`
+
+  ***
+
+  `//Scene init`
+  `mainScene = new THREE.Scene();`
+
 
 _Notice how unlike vanilla javascript's camelcase (Ex: thisIsCamelCase) Three.js methods capitalize the first letter too. _
 
@@ -79,10 +91,12 @@ You can read more about the fundamentals of using a camera in three.js [here](ht
 
 We'll be focusing more on using the PerspectiveCamera(). This method takes 4 parameters, 
 
-`const camera = new THREE.PerspectiveCamera(fov, aspectRatio, near, far);`
-
-While the documentation provides example parameters like 
-`fov = 45; aspectRatio = width / height; near = 1; far = 1000; `
+`//Camera init`
+  `fov = 75;`
+  `aspectRatio = innerWidth/innerHeight;`
+  `near = 0.1; `
+  `far = 1000;`
+  `mainCamera = new THREE.PerspectiveCamera(fov, aspectRatio, near, far);`
 
 it can be helpful to understand:
 
@@ -101,6 +115,7 @@ The easiest way to just move the camera slightly off center is
 `camera.position.set(0,0,1)`. 
 
 This sets the camera's position to be 1 along the positive z axis, which is closer to us. This saves us from slight panic when we don't see objects we create along the line. 
+
 
 ### Renderer
 The renderer is perhaps one of the most important objects to any three.js environment given that the object allows us to see what we have created. Without the renderer, we would not be able to see what the camera is pointing to or what objects we have created in our scene. Aside from the scene and camera, the renderer is the third object required in order to set up an environment in three.js
@@ -140,7 +155,32 @@ When creating the renderer you can also:
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; alpha: true,
 })
 
-Setting the alpha property to true will make the renderer's background transparent.
+Setting the alpha property to true will make the renderer's background transparent. The following is the example of how I created my renderer in my project using the above methods:
+
+`//Renderer init`
+  `renderer = new THREE.WebGLRenderer({`
+    `preserveDrawingBuffer: true`
+  `});`
+  `//renderer.autoClearColor = false;`
+  `canvas = renderer.domElement;`
+  `renderer.setSize(innerWidth, innerHeight);`
+  `renderer.setPixelRatio(devicePixelRatio);`
+  `document.body.appendChild(canvas);`
+
+### Resizing the renderer
+Oftentimes the renderer will need to change the size of the canvas depending on the size of the webpage, like when expanding or minimizing the page or even inspecting the page. Therefore, I use the method `window.addEventListener()` to call the function `onWindowResize` whenever the page resizes. I found this code here. 
+
+`window.addEventListener( 'resize', onWindowResize );`
+
+
+`function onWindowResize() {`
+
+  `mainCamera.aspect = window.innerWidth / window.innerHeight;`
+  `mainCamera.updateProjectionMatrix();`
+
+  `renderer.setSize( window.innerWidth, window.innerHeight );`
+
+`}`
 
 ## Animations 
 Animations in three.js are not unlike creating animations with other javascript libraries. While three.js has an [Animation System](https://threejs.org/docs/index.html?q=animat#manual/en/introduction/Animation-system), creating animations by rotating and changing the position of objects can be done with a simple loop that a function at each frame. With javascript, we can achieve this loop using 
