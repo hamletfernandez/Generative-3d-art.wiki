@@ -206,7 +206,7 @@ Oftentimes the renderer will need to change the size of the canvas depending on 
 Animations in three.js are not unlike creating animations with other javascript libraries. While three.js has an [Animation System](https://threejs.org/docs/index.html?q=animat#manual/en/introduction/Animation-system), creating animations by rotating and changing the position of objects can be done with a simple loop that a function at each frame. With javascript, we can achieve this loop using 
 `requestAnimationFrame(function)`. 
 
-Say we have our scene, camera, and renderer set up with a cube (a "box" in three.js) in the middle of our scene. We have our init() function that creates our scene, camera, and renderer, and adds a red cube to the scene at a position of (0, 0, 0) 👍🏼 
+First, I'll go over a simple example of animations then use an example from my scene. Say we have our scene, camera, and renderer set up with a cube (a "box" in three.js) in the middle of our scene. We have our init() function that creates our scene, camera, and renderer, and adds a red cube to the scene at a position of (0, 0, 0) 👍🏼 
 
 `
 `let scene, camera, renderer, canvas;`
@@ -285,6 +285,70 @@ The above code will create a static box in or three.js scene. To animate it, we 
 `}`
 
 An important thing to note with animation is that the renderer must be called to render the scene at each frame, so it is usually good practice to place a `render()` function, like the one above, in the same scope you call `requestAnimationFrame()`. 
+
+
+### The Van Gogh Box
+
+As the above example attemps to convey, when creating animations it is important to establish the object to be animated in a scope where it can be initialized in the scene, and accessed in `animate()`. Usually this can be done by making the object a global variable or inserting the animate function inside `init()`. 
+
+In my scene, I declared a box that mapped a renderTarget as a texture with an animating scene inside. While I will dive deeper into this technique within the RenderTarget section, simply put: you can see rotating boxes all along the sides of a static box. The texture of the box is showcasing a scene and this scene contains a box with its own texture, an image of van gogh. 
+
+This is a globally scoped variable:
+`let goghBox`
+
+
+
+This code is inside my init() function. So the following is called once before my animate call. 
+`{`
+
+//// this line creates "goghBox" using the class "Art" which creates a new scene, camera, and EffectComposer but as a mappable texture. Refer to the Art section for more details. ////
+    `goghBox = new Art();`
+
+    `const ambientLight = new THREE.AmbientLight( 0xffffff, 1 );`
+
+    `goghBox.loadTexture('./images/gogh.jpg');`
+
+    
+`///////// the code between these comments affects the texture wrapping and ////////`
+
+`///////// how the render targets map the cube in the mainScene and the cube inside the artpiece ///////`
+
+    `goghBox.texture.anisotropy = renderer.capabilities.getMaxAnisotropy();`
+    `goghBox.texture.matrixAutoUpdate = false;`
+    `goghBox.texture.wrapS = goghBox.texture.wrapT = THREE.RepeatWrapping;`
+    `goghBox.texture.matrix.scale(4, 4);`
+
+    `goghBox.composer.renderTarget2.texture.anisotropy = renderer.capabilities.getMaxAnisotropy();`
+    `goghBox.composer.renderTarget2.texture.matrixAutoUpdate = false;`
+    `goghBox.composer.renderTarget2.texture.wrapS = goghBox.composer.renderTarget2.texture.wrapT = THREE.RepeatWrapping;`
+    `goghBox.composer.renderTarget2.texture.matrix.scale(4, 4);`
+
+`////////// Refer to the render target section for more details on textures ////////////////////////////   `
+
+
+    `const geometry = new THREE.BoxGeometry(10, 10, 10);`
+    `const material = new THREE.MeshPhongMaterial({`
+      `map: goghBox.texture,`
+      `side: THREE.DoubleSide`
+    `});`
+    `const innerBox = new THREE.Mesh(geometry, material);`
+
+///// these next two lines add objects to the innerScene, the scene that is rendered on the texture. We have lighting, the ambient light, 
+such that the inner box appears in our scene. We also have innerBox which holds the Van gogh texture and will be called on to rotate. 
+    `goghBox.scene.add(ambientLight);`
+    `goghBox.scene.add(innerBox);`
+
+    `const boxGeometry = new THREE.BoxGeometry(5, 5, 5);`
+    `const boxMaterial = new THREE.MeshPhongMaterial({`
+      `map: goghBox.composer.renderTarget2.texture,`
+      `side: THREE.DoubleSide,`
+    `})`
+    `const box = new THREE.Mesh(boxGeometry, boxMaterial);`
+    `box.position.set(0, 5, 15);`
+
+    `mainScene.add(box);`
+    
+  `}`
 
 
 ## dat.gui
@@ -367,10 +431,12 @@ More documentation on this can be found [here](https://threejs.org/docs/index.ht
 ## Render Targets
 Render Targets are textures to where the renderer can render instead of the entire canvas. These textures can host anything that can be rendered such as scenes, cameras, objects, animations, but these textures can be mapped to objects. Some examples of render targets can be found [here](https://threejsfundamentals.org/threejs/lessons/threejs-rendertargets.html);
 
-### Texture Wrapping
+
+
+
+### Textures 
 
 ## SkyBox
-
 
 ## BackLog (To Do's)
 * Adding [Spotlight Helpers](https://threejs.org/docs/index.html?q=spotlight#api/en/helpers/SpotLightHelper) so that users can change spotlight parameters and see what they are changing. Spotlight helpers would be toggleable. 
