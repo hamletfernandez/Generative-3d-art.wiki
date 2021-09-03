@@ -74,13 +74,14 @@ Scenes are usually one of the most important variables you could declare in a th
 
 `init();`
 
-***
+...
 
 `function init() {`
 
-  ***
+  ...
 
   `//Scene init`
+
   `mainScene = new THREE.Scene();`
 
 
@@ -92,10 +93,15 @@ You can read more about the fundamentals of using a camera in three.js [here](ht
 We'll be focusing more on using the PerspectiveCamera(). This method takes 4 parameters, 
 
 `//Camera init`
+
   `fov = 75;`
+
   `aspectRatio = innerWidth/innerHeight;`
+
   `near = 0.1; `
+
   `far = 1000;`
+
   `mainCamera = new THREE.PerspectiveCamera(fov, aspectRatio, near, far);`
 
 it can be helpful to understand:
@@ -112,9 +118,9 @@ Lastly, you can also set the camera's position. By default it starts at 0,0,0 wh
 
 The easiest way to just move the camera slightly off center is 
 
-`camera.position.set(0,0,1)`. 
+`mainCamera.position.set(1,0,0);`
 
-This sets the camera's position to be 1 along the positive z axis, which is closer to us. This saves us from slight panic when we don't see objects we create along the line. 
+This sets the camera's position to be 1 along the positive x axis. This saves us from slight panic when we don't see objects we create along the default position (0, 0, 0). 
 
 
 ### Renderer
@@ -143,28 +149,41 @@ The renderer also has many helpful methods and properties that can be, and usual
 This line of code sets the size for the renderer which can be different than the size of the canvas. However, as the canvas is an element of the webpage it can easily be edited using css, so simply matching the size of the renderer to the canvas will make developing the document simpler. 
 
 `renderer.autoClearColor = false;`
+
 The above line changes the renderer's autoClearColor property to false which stops the renderer from redrawing the background every frame. This makes it such that any moving object leaves behind a trail which is a fun and powerful effect for drawing with three.js!
 
 `renderer.setPixelRatio(devicePixelRatio);`
+
 The setPixelRatio method is an example of responsive design which smoothens edges corners and lines by computing the renderer's pixel ratio using the devices. In other words, the renderer responds to the device settings to make the scene appear cleaner. 
 
 When creating the renderer you can also:
 
 `const renderer = new THREE.WebGlRenderer({
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; preserveDrawingBuffer: true,
+
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; alpha: true,
+
 })
 
 Setting the alpha property to true will make the renderer's background transparent. The following is the example of how I created my renderer in my project using the above methods:
 
 `//Renderer init`
+
   `renderer = new THREE.WebGLRenderer({`
+
     `preserveDrawingBuffer: true`
+
   `});`
+
   `//renderer.autoClearColor = false;`
+
   `canvas = renderer.domElement;`
+
   `renderer.setSize(innerWidth, innerHeight);`
+
   `renderer.setPixelRatio(devicePixelRatio);`
+
   `document.body.appendChild(canvas);`
 
 ### Resizing the renderer
@@ -176,6 +195,7 @@ Oftentimes the renderer will need to change the size of the canvas depending on 
 `function onWindowResize() {`
 
   `mainCamera.aspect = window.innerWidth / window.innerHeight;`
+
   `mainCamera.updateProjectionMatrix();`
 
   `renderer.setSize( window.innerWidth, window.innerHeight );`
@@ -196,7 +216,6 @@ Say we have our scene, camera, and renderer set up with a cube (a "box" in three
 `//call init`
 
 `init();`
-
 
 
 `function init() {`
@@ -269,6 +288,48 @@ An important thing to note with animation is that the renderer must be called to
 
 
 ## dat.gui
+
+[dat.gui](https://github.com/dataarts/dat.gui) is a library that easily adds a graphic user interface (GUI) to our three.js application. I have it installed as a dependency for the project which means instead of importing the library through a source url (like I did with THREE.js and other modules), I installed it using npm and included it in the json metadata. 
+
+To install, call the following line in your terminal while inside your project folder. In the same folder you would run `npm run dev`, you would use npm to install dat.gui (and any other dependencies you may add). 
+
+`npm install dat.gui`
+
+This will install the dat.gui library for your project. You will then have to go over to your package.json file and include it as a dependency. The package.json file was created upon creating the Vite app and it is a json file in the same directory as your index.html and your main.js files. Here's what mine looks like:
+
+
+`{`
+
+  `"name": "room1",`
+
+  `"version": "0.0.0",`
+
+  `"scripts": {`
+
+    `"dev": "vite",`
+
+    `"build": "vite build",`
+
+    `"serve": "vite preview"`
+
+  `},`
+
+  `"devDependencies": {`
+
+    `"vite": "^2.4.3"`
+
+  `},`
+
+  `"dependencies": {`
+
+    `"dat.gui": "^0.7.7"`
+
+  `}`
+
+`}`
+
+### Creating the GUI
+
 points to document: gui creation, how to include dat.gui as a dependency, adding to the gui, adding folders to the gui, adding to folders, allowing for color, and accessing parameters
 
 ## OrbitControls
