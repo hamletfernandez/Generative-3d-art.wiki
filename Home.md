@@ -351,6 +351,18 @@ such that the inner box appears in our scene. We also have innerBox which holds 
   `}`
 
 
+Then, in our animation function, I call
+
+`goghBox.scene.children[1].rotation.y += 0.002;`
+
+Breaking down this line:
+
+I access goghBox which was declared as a global variable and initialized using the `Art()` class. This class created a scene property which I then access using `.scene`. All three.js scenes have children properties which are arrays of all the children contained 
+
+
+
+
+
 ## dat.gui
 
 [dat.gui](https://github.com/dataarts/dat.gui) is a library that easily adds a graphic user interface (GUI) to our three.js application. I have it installed as a dependency for the project which means instead of importing the library through a source url (like I did with THREE.js and other modules), I installed it using npm and included it in the json metadata. 
@@ -431,12 +443,20 @@ More documentation on this can be found [here](https://threejs.org/docs/index.ht
 ## Render Targets
 Render Targets are textures to where the renderer can render instead of the entire canvas. These textures can host anything that can be rendered such as scenes, cameras, objects, animations, but these textures can be mapped to objects. Some examples of render targets can be found [here](https://threejsfundamentals.org/threejs/lessons/threejs-rendertargets.html);
 
+The way I use render targets is to allow the EffectComposer to 
+
 
 
 
 ### Textures 
 
 ## SkyBox
+
+
+## What did not work
+
+
+
 
 ## BackLog (To Do's)
 * Adding [Spotlight Helpers](https://threejs.org/docs/index.html?q=spotlight#api/en/helpers/SpotLightHelper) so that users can change spotlight parameters and see what they are changing. Spotlight helpers would be toggleable. 
